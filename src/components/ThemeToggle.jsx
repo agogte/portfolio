@@ -122,13 +122,11 @@ const ThemeToggle = () => {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       className="relative inline-flex touch-none select-none rounded-full bg-fill p-[3px]"
-      style={{ boxShadow: "inset 0 0 0 0.5px var(--hairline)" }}
     >
       <span
         ref={thumbRef}
         aria-hidden="true"
-        className="absolute left-[3px] top-[3px] h-[26px] w-7 rounded-full bg-surface transition-[scale] duration-200"
-        style={{ boxShadow: "var(--shadow-1)" }}
+        className="absolute left-[3px] top-[3px] h-[26px] w-7 rounded-full bg-thumb transition-[scale] duration-200"
       />
       {MODES.map(({ id, label, Glyph }, i) => {
         const active = i === index;

@@ -1,5 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { prefersReducedMotion } from "../motion";
+
+// Matches --nav-h; react-scroll needs the number.
+export const NAV_HEIGHT = 44;
 
 export const CountUp = ({
   value,
@@ -86,28 +89,6 @@ export const CountUp = ({
   );
 };
 
-export const useSpotlight = () => {
-  const ref = useRef(null);
-
-  const onMouseMove = useCallback((event) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--sx", `${event.clientX - rect.left}px`);
-    el.style.setProperty("--sy", `${event.clientY - rect.top}px`);
-  }, []);
-
-  const onMouseEnter = useCallback(() => {
-    ref.current?.classList.add("is-hot");
-  }, []);
-
-  const onMouseLeave = useCallback(() => {
-    ref.current?.classList.remove("is-hot");
-  }, []);
-
-  return { ref, onMouseMove, onMouseEnter, onMouseLeave };
-};
-
 export const Reveal = ({ as: Tag = "div", delay = 0, className = "", children }) => {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
@@ -146,34 +127,33 @@ export const Reveal = ({ as: Tag = "div", delay = 0, className = "", children })
   );
 };
 
-export const Section = ({ name, className = "", children }) => {
-  const spotlight = useSpotlight();
-
-  return (
-    <section
-      {...spotlight}
-      name={name}
-      id={name}
-      className={`spotlight scroll-mt-16 ${className}`}
-    >
-      <div className="mx-auto w-full max-w-shell px-6 py-24 sm:px-10 md:py-40">
-        {children}
-      </div>
-    </section>
-  );
+const TONES = {
+  base: "bg-canvas",
+  alt: "bg-alt",
+  dark: "on-dark bg-tile",
 };
+
+// Full-bleed tile. The change of tone between neighbours is the divider, and
+// each one fills the screen below the nav where the content allows.
+export const Section = ({ name, tone = "base", className = "", children }) => (
+  <section
+    name={name}
+    id={name}
+    className={`scroll-mt-[var(--nav-h)] md:flex md:min-h-[min(calc(100svh-var(--nav-h)),900px)] md:items-center ${TONES[tone]} ${className}`}
+  >
+    <div className="mx-auto w-full max-w-shell px-6 py-16 md:py-11">{children}</div>
+  </section>
+);
 
 export const SectionHead = ({
   eyebrow,
   title,
   note,
-  className = "mb-12 md:mb-16",
+  className = "mb-9 text-center",
 }) => (
   <Reveal className={className}>
-    <p className="label">{eyebrow}</p>
-    <h2 className="title-1 mt-3 max-w-[20ch]">{title}</h2>
-    {note && (
-      <p className="mt-4 max-w-[52ch] text-ink-2">{note}</p>
-    )}
+    <p className="tagline">{eyebrow}</p>
+    <h2 className="title mt-1.5">{title}</h2>
+    {note && <p className="lead mx-auto mt-3.5 max-w-[46ch]">{note}</p>}
   </Reveal>
 );

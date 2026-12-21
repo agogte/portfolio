@@ -16,6 +16,8 @@ const FlagCanvas = () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const font = `600 11px ${getComputedStyle(canvas).fontFamily}`;
+
     let raf = 0;
     let width = 0;
     let height = 0;
@@ -47,7 +49,7 @@ const FlagCanvas = () => {
     const geometry = () => {
       const midY = height / 2;
       const engineW = Math.min(width * 0.3, 190);
-      const engineH = Math.min(height * 0.5, 165);
+      const engineH = Math.min(height * 0.56, 165);
       return {
         midY,
         userX: width * 0.11,
@@ -79,7 +81,7 @@ const FlagCanvas = () => {
       ctx.lineWidth = 1;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
+      ctx.font = font;
 
       ctx.strokeStyle = p.line;
       ctx.beginPath();
@@ -117,10 +119,8 @@ const FlagCanvas = () => {
           ctx.stroke();
         }
         ctx.fillStyle = i === rules.length - 1 ? p.accent : p.muted;
-        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
         ctx.fillText(label, g.engineX + g.engineW / 2, y + rowH / 2);
       });
-      ctx.font = '500 10px "IBM Plex Mono", monospace';
 
       ctx.strokeStyle = p.signal;
       box(g.outX - g.nodeW / 2, g.onY - g.nodeH / 2, g.nodeW, g.nodeH);
@@ -166,7 +166,7 @@ const FlagCanvas = () => {
           }
           return true;
         }
-        u.progress += 0.017;
+        u.progress += 0.011;
         const tx = g.outX - g.nodeW / 2;
         const ty = u.on ? g.onY : g.offY;
         u.x = u.sx + (tx - u.sx) * u.progress;
@@ -216,10 +216,10 @@ const FlagCanvas = () => {
   }, []);
 
   return (
-    <div className="card relative overflow-hidden">
+    <div className="relative overflow-hidden rounded-[18px] bg-surface shadow-[var(--shadow-product)] dark:bg-alt">
       <canvas
         ref={canvasRef}
-        className="block aspect-[4/3] w-full"
+        className="block aspect-[4/3] w-full md:aspect-auto md:h-[250px]"
         role="img"
         aria-label="Diagram: users evaluated against override, segment and percentage-rollout rules, exiting as on or off"
       />
@@ -227,7 +227,7 @@ const FlagCanvas = () => {
         href="https://github.com/agogte/feature-flag-service"
         target="_blank"
         rel="noopener noreferrer"
-        className="group footnote press absolute bottom-4 left-5 inline-flex items-center gap-1 text-ink-3 hover:text-ink"
+        className="group press absolute bottom-3 left-5 text-[12px] tracking-[-0.12px] inline-flex items-center gap-1 text-ink-3 hover:text-ink"
       >
         feature-flag-service
         <ArrowUpRight size={12} className="nudge" />

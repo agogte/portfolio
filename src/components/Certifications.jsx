@@ -39,7 +39,7 @@ const certifications = [
 ];
 
 const Certifications = () => (
-  <Section name="Certifications">
+  <Section name="Certifications" tone="dark">
     <SectionHead
       eyebrow="Certifications"
       title="Verified, and still relevant."
@@ -54,26 +54,26 @@ const Certifications = () => (
         <Reveal as="li" key={name} delay={i * 40}>
           <Tag
             {...link}
-            className="row group grid grid-cols-[32px_1fr_auto] items-center gap-x-4 py-4 md:grid-cols-[32px_1fr_auto_auto] md:gap-x-8"
+            className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-5 border-t border-line py-4 lg:grid-cols-[32px_1fr_auto_auto]"
           >
-            <span className="footnote font-mono tabular-nums text-ink-3">
+            <span className="caption tabular-nums text-ink-3">
               {String(i + 1).padStart(2, "0")}
             </span>
 
             <div className="min-w-0">
               <h3 className="headline">{name}</h3>
-              <p className="footnote mt-0.5 text-ink-2">{issuer}</p>
+              <p className="caption mt-0.5 text-ink-3">{issuer}</p>
             </div>
 
-            <p className="footnote hidden text-ink-3 lg:block">{skills.join(" · ")}</p>
+            <p className="caption hidden text-ink-3 lg:block">{skills.join(" · ")}</p>
 
             {href ? (
-              <span className="footnote flex items-center gap-1 whitespace-nowrap text-ink-2 transition-colors group-hover:text-accent">
+              <span className="flex items-center gap-1 whitespace-nowrap text-accent">
                 Verify
                 <ArrowUpRight size={12} className="nudge" />
               </span>
             ) : (
-              <span className="footnote whitespace-nowrap font-mono text-ink-3">
+              <span className="caption whitespace-nowrap text-ink-3">
                 ID {credentialId}
               </span>
             )}
