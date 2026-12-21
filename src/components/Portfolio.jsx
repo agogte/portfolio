@@ -62,52 +62,44 @@ const more = [
   { src: candycrush, title: "Candy Crush", href: "https://agogte.github.io/candycrushclone/" },
 ];
 
-const tile = { "--r": "10px", boxShadow: "var(--shadow-1)" };
-
 const Portfolio = () => (
-  <Section name="portfolio">
+  <Section name="portfolio" tone="alt">
     <SectionHead eyebrow="Selected work" title="Also worth a look." />
 
-    <ul>
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {featured.map(({ src, title, blurb, stack, href }, i) => (
         <Reveal as="li" key={title} delay={i * 40}>
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="row group grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 py-5 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-x-6"
+            className="card card-link group flex h-full flex-col p-[22px]"
           >
-            <span className="sq grid h-12 w-12 place-items-center bg-surface" style={tile}>
-              <img src={src} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+            <span className="flex items-start justify-between">
+              <img src={src} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+              <ArrowUpRight size={14} className="nudge text-accent" />
             </span>
-
-            <div className="min-w-0">
-              <h3 className="headline">{title}</h3>
-              <p className="callout mt-1 max-w-[64ch] text-ink-2">{blurb}</p>
-            </div>
-
-            <div className="col-start-2 flex items-center gap-6 md:col-start-auto">
-              <p className="footnote text-ink-3">{stack.join(" · ")}</p>
-              <ArrowUpRight size={16} className="nudge hidden text-ink-3 md:block" />
-            </div>
+            <h3 className="headline mt-4">{title}</h3>
+            <p className="caption mb-3.5 mt-1.5 text-ink-2">{blurb}</p>
+            <p className="caption mt-auto text-ink-3">{stack.join(" · ")}</p>
           </a>
         </Reveal>
       ))}
     </ul>
 
-    <Reveal className="mt-20">
-      <p className="label mb-4">Also built</p>
-      <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-4">
+    <Reveal className="mt-10">
+      <h3 className="tagline text-center">Also built</h3>
+      <ul className="mx-auto mt-4 flex max-w-[700px] flex-wrap justify-center gap-2.5">
         {more.map(({ src, title, href }) => (
           <li key={title}>
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="row flex items-center gap-3 py-2.5"
+              className="caption card-link flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2"
             >
-              <img src={src} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
-              <span className="callout truncate text-ink-2">{title}</span>
+              <img src={src} alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 object-contain dark:rounded-[4px] dark:bg-white dark:p-px" />
+              {title}
             </a>
           </li>
         ))}

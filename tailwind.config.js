@@ -3,6 +3,11 @@ module.exports = {
     extend: {
       colors: {
         canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        alt: "rgb(var(--c-alt) / <alpha-value>)",
+        tile: "rgb(var(--c-tile) / <alpha-value>)",
+        thumb: "rgb(var(--c-thumb) / <alpha-value>)",
+        action: "rgb(var(--c-action) / <alpha-value>)",
+        focus: "rgb(var(--c-focus) / <alpha-value>)",
         surface: "rgb(var(--c-surface) / <alpha-value>)",
         ink: "rgb(var(--c-ink) / <alpha-value>)",
         "ink-2": "rgb(var(--c-ink-2) / <alpha-value>)",
@@ -12,11 +17,10 @@ module.exports = {
         fill: "var(--fill)",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+        sans: ["-apple-system", "BlinkMacSystemFont", "Inter", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        shell: "1120px",
+        shell: "1060px",
       },
       transitionTimingFunction: {
         DEFAULT: "var(--spring-snappy)",

@@ -1,8 +1,7 @@
 import React from "react";
 import { Link } from "react-scroll";
 import FlagCanvas from "./FlagCanvas";
-import { ArrowUpRight } from "./Icons";
-import { Reveal, CountUp, useSpotlight } from "./Signal";
+import { Section, Reveal, CountUp, NAV_HEIGHT } from "./Signal";
 
 const stats = [
   { value: "+40%", label: "Throughput on a 10k+ txn platform" },
@@ -11,72 +10,64 @@ const stats = [
   { value: "99.99%", label: "Uptime across blue/green releases" },
 ];
 
-const Home = () => {
-  const spotlight = useSpotlight();
+const Home = () => (
+  <Section name="Home" className="mt-[var(--nav-h)]">
+    <Reveal className="text-center">
+      <p className="caption font-semibold text-ink-3">
+        Software Engineer · Washington, DC
+      </p>
 
-  return (
-    <section {...spotlight} name="Home" id="Home" className="spotlight pt-32 md:pt-44">
-      <div className="mx-auto w-full max-w-shell px-6 sm:px-10">
-        <div className="grid items-center gap-16 md:grid-cols-[1.1fr_.9fr] md:gap-20">
-          <Reveal>
-            <p className="label">Software Engineer · Washington, DC</p>
+      <h1 className="display mt-2.5">
+        Ship to 1% before you ship to everyone.
+      </h1>
 
-            <h1 className="display mt-6">
-              Ship to <span className="text-accent">1%</span> before you ship to
-              everyone.
-            </h1>
+      <p className="lead mx-auto mt-3.5 max-w-[60ch]">
+        I build event-driven platforms, high-throughput APIs, and the release
+        tooling that makes them safe to change, including the Go feature-flag
+        service running in this diagram.
+      </p>
 
-            <p className="mt-8 max-w-[44ch] text-[19px] leading-[30px] tracking-[-0.014em] text-ink-2">
-              I build event-driven platforms, high-throughput APIs, and the
-              release tooling that makes them safe to change, including the Go
-              feature-flag service running in this diagram.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link
-                to="portfolio"
-                href="#portfolio"
-                smooth
-                duration={600}
-                offset={-64}
-                className="btn-primary"
-              >
-                See the work
-              </Link>
-              <a
-                href="https://drive.google.com/file/d/1H424_5anQ3FpUGUav1ksSkjZgN7b4kjN/view?usp=sharing"
-                target="_blank"
-                rel="noreferrer"
-                className="link callout"
-              >
-                Résumé
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <FlagCanvas />
-          </Reveal>
-        </div>
-
-        <Reveal
-          delay={160}
-          className="mt-24 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-10 lg:grid-cols-4"
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+        <Link
+          to="portfolio"
+          href="#portfolio"
+          smooth
+          duration={600}
+          offset={-NAV_HEIGHT}
+          className="btn-primary"
         >
-          {stats.map(({ value, label }) => (
-            <div key={label}>
-              <CountUp
-                value={value}
-                className="block text-[28px] font-semibold leading-8 tracking-[-0.021em] tabular-nums"
-              />
-              <p className="footnote mt-2 max-w-[22ch] text-ink-2">{label}</p>
-            </div>
-          ))}
-        </Reveal>
+          See the work
+        </Link>
+        <a
+          href="https://drive.google.com/file/d/1H424_5anQ3FpUGUav1ksSkjZgN7b4kjN/view?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
+          className="btn-secondary"
+        >
+          Résumé
+        </a>
       </div>
-    </section>
-  );
-};
+    </Reveal>
+
+    <Reveal delay={80} className="mt-7">
+      <FlagCanvas />
+    </Reveal>
+
+    <Reveal
+      delay={160}
+      className="mt-7 grid grid-cols-2 gap-x-5 gap-y-6 text-center lg:grid-cols-4"
+    >
+      {stats.map(({ value, label }) => (
+        <div key={label}>
+          <CountUp
+            value={value}
+            className="block text-[28px] font-semibold leading-[1.14] tabular-nums"
+          />
+          <p className="caption mt-0.5 text-balance text-ink-3">{label}</p>
+        </div>
+      ))}
+    </Reveal>
+  </Section>
+);
 
 export default Home;

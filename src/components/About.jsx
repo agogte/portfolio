@@ -11,16 +11,16 @@ const facts = [
 ];
 
 const About = () => (
-  <Section name="About">
-    <div className="grid gap-16 md:grid-cols-[1.4fr_.6fr] md:gap-24">
+  <Section name="About" tone="alt">
+    <div className="grid items-center gap-12 md:grid-cols-[1.35fr_.65fr] md:gap-[72px]">
       <div>
         <SectionHead
           eyebrow="About"
           title="AI-first backend engineer."
-          className="mb-8 md:mb-10"
+          className="mb-4"
         />
 
-        <Reveal className="max-w-[60ch] space-y-6 text-ink-2">
+        <Reveal className="space-y-4 text-ink-2">
           <p>
             I build backend systems with AI in the loop from design to
             production. That means event-driven microservices, high-throughput
@@ -31,21 +31,21 @@ const About = () => (
             At IBEW I brought LLM tooling into our engineering workflow for code
             review, test generation and design validation. Post-release defects
             fell{" "}
-            <span className="font-medium text-ink">25%</span> and review cycles
-            got <span className="font-medium text-ink">40% faster</span>. On my
+            <span className="font-semibold text-ink">25%</span> and review cycles
+            got <span className="font-semibold text-ink">40% faster</span>. On my
             own time I build MCP servers like garmin-mcp.
           </p>
           <p>
             The backend work is what makes that AI usable in production. Owning a
             10k+ transaction platform end to end delivered a{" "}
-            <span className="font-medium text-ink">
+            <span className="font-semibold text-ink">
               40% throughput increase
             </span>
             ,{" "}
-            <span className="font-medium text-ink">35% latency reduction</span>
+            <span className="font-semibold text-ink">35% latency reduction</span>
             ,{" "}
-            <span className="font-medium text-ink">55% MTTR improvement</span>,
-            and <span className="font-medium text-ink">99.99% uptime</span>.
+            <span className="font-semibold text-ink">55% MTTR improvement</span>,
+            and <span className="font-semibold text-ink">99.99% uptime</span>.
           </p>
         </Reveal>
       </div>
@@ -54,18 +54,17 @@ const About = () => (
         <img
           src={HeroImage}
           srcSet={`${HeroImageSmall} 450w, ${HeroImage} 900w`}
-          sizes="(min-width: 768px) 352px, 100vw"
+          sizes="(min-width: 768px) 327px, 100vw"
           alt="Advait Gogte"
           width={900}
           height={1125}
-          className="sq aspect-[4/5] w-full object-cover"
-          style={{ "--r": "24px", boxShadow: "var(--shadow-2)" }}
+          className="aspect-[4/5] w-full rounded-[18px] object-cover"
         />
-        <dl className="mt-8 divide-y divide-line">
+        <dl className="caption mt-3.5 divide-y divide-line">
           {facts.map(({ k, v }) => (
-            <div key={k} className="flex gap-6 py-3">
-              <dt className="label w-14 shrink-0 pt-0.5">{k}</dt>
-              <dd className="footnote">{v}</dd>
+            <div key={k} className="flex gap-4 py-2.5">
+              <dt className="w-11 shrink-0 text-ink-3">{k}</dt>
+              <dd>{v}</dd>
             </div>
           ))}
         </dl>

@@ -61,16 +61,16 @@ const Experience = () => (
       note="Technologies I reach for to build scalable, reliable systems."
     />
 
-    <Reveal className="divide-y divide-line">
+    <Reveal>
       {categories.map(({ label, skills }) => (
         <div
           key={label}
-          className="grid gap-3 py-6 first:pt-0 md:grid-cols-[256px_1fr] md:gap-20"
+          className="grid gap-x-5 gap-y-2 border-t border-line py-4 md:grid-cols-[240px_1fr] md:items-center"
         >
-          <h3 className="label pt-1">{label}</h3>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <h3 className="headline">{label}</h3>
+          <ul className="flex flex-wrap gap-x-5 gap-y-0.5">
             {skills.map((skill) => (
-              <li key={skill} className="callout text-ink-2">
+              <li key={skill} className="text-ink-2">
                 {skill}
               </li>
             ))}

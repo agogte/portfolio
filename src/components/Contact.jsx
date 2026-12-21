@@ -65,14 +65,14 @@ const ContactForm = () => {
   if (status === "sent") {
     return (
       <div role="status" className="fade-in">
-        <p className="title-3">Message sent</p>
+        <p className="tagline">Message sent</p>
         <p className="mt-2 text-ink-2">
           Thanks for reaching out. I'll reply to the email you gave me.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="link callout mt-6"
+          className="btn-secondary mt-6"
         >
           Send another
         </button>
@@ -83,16 +83,16 @@ const ContactForm = () => {
   const sending = status === "sending";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="name" className="footnote mb-2 block font-medium text-ink-2">
+        <label htmlFor="name" className="caption mb-1.5 block font-semibold">
           Name
         </label>
         <input id="name" type="text" name="name" required className="field" />
       </div>
 
       <div>
-        <label htmlFor="email" className="footnote mb-2 block font-medium text-ink-2">
+        <label htmlFor="email" className="caption mb-1.5 block font-semibold">
           Email
         </label>
         <input
@@ -105,13 +105,13 @@ const ContactForm = () => {
       </div>
 
       <div>
-        <label htmlFor="message" className="footnote mb-2 block font-medium text-ink-2">
+        <label htmlFor="message" className="caption mb-1.5 block font-semibold">
           Message
         </label>
         <textarea
           id="message"
           name="message"
-          rows="5"
+          rows="4"
           required
           className="field resize-y"
         />
@@ -128,11 +128,11 @@ const ContactForm = () => {
           {sending ? "Sending..." : "Send message"}
         </button>
 
-        <p role="alert" className="footnote text-ink-2">
+        <p role="alert" className="caption text-ink-2">
           {status === "error" && (
             <>
               {error}{" "}
-              <a href={`mailto:${EMAIL}`} className="text-ink underline underline-offset-4">
+              <a href={`mailto:${EMAIL}`} className="text-accent underline underline-offset-4">
                 Email me instead
               </a>
               .
@@ -152,13 +152,13 @@ const Contact = () => (
       note="Send a note and I'll get back to you."
     />
 
-    <div className="grid gap-16 md:grid-cols-[1.1fr_.9fr] md:gap-24">
+    <div className="grid gap-12 md:grid-cols-[1.1fr_.9fr] md:gap-[72px]">
       <Reveal>
         <ContactForm />
       </Reveal>
 
       <Reveal delay={80}>
-        <p className="label mb-4">Or reach me directly</p>
+        <h3 className="headline mb-4">Or reach me directly</h3>
         <ul>
           {channels.map(({ label, value, href }) => (
             <li key={label}>
@@ -166,12 +166,12 @@ const Contact = () => (
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="row group flex items-center justify-between gap-4 py-4"
+                className="group flex items-center justify-between gap-4 border-t border-line py-4"
               >
-                <span className="callout text-ink-2">{label}</span>
-                <span className="callout flex items-center gap-1.5 break-all text-right font-medium">
+                <span className="text-ink-2">{label}</span>
+                <span className="flex items-center gap-1.5 break-all text-right text-accent">
                   {value}
-                  <ArrowUpRight size={12} className="nudge shrink-0 text-ink-3" />
+                  <ArrowUpRight size={12} className="nudge shrink-0" />
                 </span>
               </a>
             </li>

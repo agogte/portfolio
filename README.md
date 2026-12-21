@@ -30,7 +30,6 @@ A single-page portfolio built with React and Tailwind CSS. Each section fills on
 - **Hero diagram** drawn on a canvas, showing users flowing through a feature flag's override, segment and rollout rules.
 - **Theme switcher** that wipes the new theme outward from the button you press, using the View Transitions API. It falls back to an instant swap where that API is missing or motion is reduced.
 - **Animated stat counters** that count up when they scroll into view.
-- **Cursor spotlight** that follows the pointer across each section on devices with a mouse.
 - **Contact form** that sends messages to my inbox through [Resend](https://resend.com), relayed by a small Cloudflare Worker so the API key never reaches the browser.
 - **Stays current after a deploy.** GitHub Pages caches pages for 10 minutes, so the site checks for a newer build on load and reloads itself when one exists.
 

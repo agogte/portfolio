@@ -30,7 +30,6 @@ Un portfolio d'une seule page, construit avec React et Tailwind CSS. Chaque sect
 - **Diagramme d'accueil** dessiné sur un canvas : des utilisateurs passent par les règles de dérogation, de segment et de déploiement progressif d'un feature flag.
 - **Sélecteur de thème** : le nouveau thème s'étend en cercle à partir du bouton cliqué, grâce à l'API View Transitions. Il bascule instantanément si cette API n'est pas disponible ou si les animations sont réduites.
 - **Compteurs animés** qui défilent quand ils apparaissent à l'écran.
-- **Projecteur** qui suit le curseur sur chaque section, sur les appareils équipés d'une souris.
 - **Formulaire de contact** qui m'envoie les messages via [Resend](https://resend.com), relayés par un petit Cloudflare Worker pour que la clé d'API n'atteigne jamais le navigateur.
 - **Toujours à jour après un déploiement.** GitHub Pages met les pages en cache pendant 10 minutes, donc le site vérifie au chargement s'il existe une version plus récente et se recharge si c'est le cas.
 

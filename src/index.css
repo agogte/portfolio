@@ -21,32 +21,28 @@
 
 @layer base {
   :root {
-    /* Neutrals. Warm off-white canvas, surfaces lift one step toward white.
-       Every text tier clears 4.5:1 on both canvas and surface. */
-    --c-canvas: 247 247 245;
-    --c-surface: 255 255 254;
-    --c-ink: 22 22 24;
-    --c-ink-2: 82 82 88;
-    --c-ink-3: 110 110 116;
-    --c-accent: 0 102 214;
-    --c-signal: 22 150 90;
-    --c-spot: 0 102 214;
-    --spot-core: 0.13;
-    --spot-edge: 0.05;
+    --c-canvas: 251 250 246;
+    --c-alt: 244 241 234;
+    --c-surface: 255 255 255;
+    --c-thumb: 255 255 255;
+    --c-tile: 40 39 37;
+    --c-tile-surface: 46 44 42;
+    --c-ink: 31 30 28;
+    --c-ink-2: 58 56 52;
+    --c-ink-3: 102 99 93;
+    --c-action: 0 102 204;
+    --c-accent: 0 102 204;
+    --c-focus: 0 113 227;
+    --c-signal: 18 122 73;
 
-    --hairline: rgb(22 22 24 / 0.08);
-    --hairline-strong: rgb(22 22 24 / 0.14);
-    --fill: rgb(22 22 24 / 0.04);
-    --fill-strong: rgb(22 22 24 / 0.07);
-    --material: rgb(247 247 245 / 0.72);
+    --hairline: rgb(227 223 213);
+    --hairline-strong: rgb(31 30 28 / 0.2);
+    --fill: rgb(31 30 28 / 0.07);
 
-    /* Depth. A hairline ring plus stacked soft shadows, never one heavy one. */
-    --shadow-1: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.06),
-      0 2px 6px -1px rgb(0 0 0 / 0.05);
-    --shadow-2: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.02),
-      0 4px 8px -2px rgb(0 0 0 / 0.04), 0 16px 32px -8px rgb(0 0 0 / 0.06);
-    --shadow-3: 0 0 0 1px rgb(0 0 0 / 0.04), 0 2px 4px rgb(0 0 0 / 0.03),
-      0 12px 24px -6px rgb(0 0 0 / 0.08), 0 32px 64px -16px rgb(0 0 0 / 0.1);
+    /* The only shadow in the system, reserved for the hero diagram. */
+    --shadow-product: 3px 5px 30px rgb(0 0 0 / 0.22);
+
+    --nav-h: 44px;
 
     /* Springs, sampled from the closed-form damped oscillator
        (response / damping fraction, mass 1). Interruptible because CSS
@@ -74,49 +70,48 @@
   }
 
   .dark {
-    /* Dark is built from elevation, not inversion: canvas is the deepest
-       layer and surfaces step up in lightness. */
-    --c-canvas: 13 13 15;
-    --c-surface: 24 24 27;
-    --c-ink: 236 236 239;
-    --c-ink-2: 161 161 168;
-    --c-ink-3: 136 136 144;
-    --c-accent: 82 158 255;
+    --c-canvas: 0 0 0;
+    --c-alt: 29 29 31;
+    --c-surface: 42 42 44;
+    --c-tile: 39 39 41;
+    --c-tile-surface: 44 44 46;
+  }
+
+  .dark,
+  .on-dark {
+    --c-thumb: 99 99 102;
+    --c-ink: 255 255 255;
+    --c-ink-2: 206 204 200;
+    --c-ink-3: 166 164 160;
+    --c-accent: 41 151 255;
+    --c-focus: 41 151 255;
     --c-signal: 64 200 130;
-    --c-spot: 176 202 255;
-    --spot-core: 0.28;
-    --spot-edge: 0.11;
-
-    --hairline: rgb(255 255 255 / 0.08);
-    --hairline-strong: rgb(255 255 255 / 0.14);
-    --fill: rgb(255 255 255 / 0.04);
-    --fill-strong: rgb(255 255 255 / 0.07);
-    --material: rgb(13 13 15 / 0.72);
-
-    /* Shadows barely read on dark, so a top highlight does the lifting. */
-    --shadow-1: inset 0 0.5px 0 rgb(255 255 255 / 0.08),
-      0 0 0 0.5px rgb(255 255 255 / 0.06), 0 2px 6px rgb(0 0 0 / 0.4);
-    --shadow-2: inset 0 1px 0 rgb(255 255 255 / 0.05),
-      0 0 0 1px rgb(255 255 255 / 0.06), 0 16px 40px -8px rgb(0 0 0 / 0.5);
-    --shadow-3: inset 0 1px 0 rgb(255 255 255 / 0.06),
-      0 0 0 1px rgb(255 255 255 / 0.08), 0 32px 64px -16px rgb(0 0 0 / 0.6);
-
+    --hairline: rgb(255 255 255 / 0.14);
+    --hairline-strong: rgb(255 255 255 / 0.24);
+    --fill: rgb(255 255 255 / 0.14);
     color-scheme: dark;
   }
 
+  /* Dark areas that stay dark in both themes: the nav and the dark tiles. */
+  .on-dark {
+    --c-surface: var(--c-tile-surface);
+    color: rgb(var(--c-ink));
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-canvas text-ink font-sans antialiased;
     font-size: 17px;
-    line-height: 28px;
-    letter-spacing: -0.012em;
-    font-optical-sizing: auto;
-    font-feature-settings: "cv11", "ss01";
+    line-height: 1.47;
+    letter-spacing: -0.374px;
     text-rendering: optimizeLegibility;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -124,15 +119,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--c-accent));
+    outline: 2px solid rgb(var(--c-focus));
     outline-offset: 3px;
-    border-radius: 6px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
@@ -142,98 +133,73 @@
   }
 }
 
-/* Continuous corners where the engine supports them. A squircle reads
-   smaller than a circular arc at the same radius, so the radius grows. */
-@utility sq {
-  border-radius: var(--r, 20px);
-  @supports (corner-shape: squircle) {
-    corner-shape: squircle;
-    border-radius: calc(var(--r, 20px) * 1.6);
-  }
-}
-
-@utility label {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(var(--c-ink-3));
-}
-
 @utility display {
-  font-size: clamp(44px, 6.4vw, 80px);
-  line-height: 1.02;
-  font-weight: 650;
-  letter-spacing: -0.034em;
-  text-wrap: balance;
-}
-
-@utility title-1 {
-  font-size: clamp(32px, 3.6vw, 44px);
-  line-height: 1.12;
-  font-weight: 620;
-  letter-spacing: -0.026em;
-  text-wrap: balance;
-}
-
-@utility title-2 {
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 620;
-  letter-spacing: -0.021em;
-}
-
-@utility title-3 {
-  font-size: 20px;
-  line-height: 28px;
+  font-size: clamp(34px, 5.4vw, 56px);
+  line-height: 1.07;
   font-weight: 600;
-  letter-spacing: -0.017em;
+  letter-spacing: -0.28px;
+  text-wrap: balance;
+}
+
+@utility title {
+  font-size: clamp(32px, 4vw, 40px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  text-wrap: balance;
+}
+
+@utility tagline {
+  font-size: 21px;
+  line-height: 1.19;
+  font-weight: 600;
+  letter-spacing: 0.231px;
+}
+
+@utility lead {
+  font-size: clamp(19px, 2vw, 21px);
+  line-height: 1.38;
+  letter-spacing: 0.1px;
+  color: rgb(var(--c-ink-2));
+  text-wrap: balance;
 }
 
 @utility headline {
   font-size: 17px;
-  line-height: 24px;
+  line-height: 1.24;
   font-weight: 600;
-  letter-spacing: -0.013em;
+  letter-spacing: -0.374px;
 }
 
-@utility callout {
-  font-size: 15px;
-  line-height: 24px;
-  letter-spacing: -0.009em;
-}
-
-@utility footnote {
-  font-size: 13px;
-  line-height: 20px;
-  letter-spacing: -0.003em;
+@utility caption {
+  font-size: 14px;
+  line-height: 1.43;
+  letter-spacing: -0.224px;
 }
 
 /* Pointer-down compresses at once; release springs back with a touch of
    overshoot. Both legs are transitions, so they reverse mid-flight. */
 @utility press {
-  transition-property: transform, background-color, color, box-shadow,
+  transition-property: transform, background-color, color, border-color,
     opacity;
   transition-duration: var(--dur-bouncy), 200ms, 200ms, 200ms, 200ms;
   transition-timing-function: var(--spring-bouncy), ease, ease, ease, ease;
   &:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale(0.95);
     transition-duration: var(--dur-press);
     transition-timing-function: ease-out;
   }
 }
 
 @utility btn {
-  @apply press inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold tracking-[-0.009em] select-none;
+  @apply press inline-flex h-11 items-center justify-center rounded-full border px-[22px] select-none;
 }
 
 @utility btn-primary {
-  @apply btn bg-ink text-canvas;
-  box-shadow: var(--shadow-1);
+  @apply btn border-transparent bg-action text-white;
   @media (hover: hover) {
-    &:hover {
-      background-color: rgb(var(--c-ink) / 0.86);
+    &:hover:not(:disabled) {
+      background-color: rgb(0 113 227);
     }
   }
   &:disabled {
@@ -242,86 +208,47 @@
   }
 }
 
-@utility link {
-  @apply press inline-flex items-center gap-1.5 font-semibold text-accent;
+@utility btn-secondary {
+  @apply btn border-accent text-accent;
   @media (hover: hover) {
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1px;
+      background-color: rgb(var(--c-accent) / 0.08);
     }
   }
 }
 
 @utility card {
-  @apply sq bg-surface;
-  --r: 24px;
-  box-shadow: var(--shadow-2);
+  @apply rounded-[18px] border border-line bg-surface;
 }
 
-/* A row that lights up as a whole. The fill bleeds past the text so the
-   content stays on the grid while the hit area grows. */
-@utility row {
-  @apply sq press relative -mx-4 block px-4;
-  --r: 14px;
+/* A card or chip that is itself a link. */
+@utility card-link {
+  transition: border-color 200ms ease;
   @media (hover: hover) {
     &:hover {
-      background-color: var(--fill);
+      border-color: var(--hairline-strong);
     }
-  }
-  &:active {
-    background-color: var(--fill-strong);
   }
 }
 
 @utility field {
-  @apply sq w-full bg-surface px-4 py-3 text-[17px] leading-6 text-ink placeholder:text-ink-3;
-  --r: 12px;
-  box-shadow: 0 0 0 1px var(--hairline-strong);
-  transition: box-shadow 200ms ease;
+  @apply w-full rounded-lg border bg-surface px-3.5 py-2.5 text-ink;
+  border-color: var(--hairline-strong);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
   &:focus {
     outline: none;
-    box-shadow: 0 0 0 1px rgb(var(--c-accent)),
-      0 0 0 4px rgb(var(--c-accent) / 0.16);
+    border-color: rgb(var(--c-focus));
+    box-shadow: 0 0 0 1px rgb(var(--c-focus));
   }
 }
 
 @layer components {
   .nudge {
-    transition: transform var(--dur-bouncy) var(--spring-bouncy),
-      color 200ms ease;
+    transition: transform var(--dur-bouncy) var(--spring-bouncy);
   }
   @media (hover: hover) {
     .group:hover .nudge {
       transform: translate(2px, -2px);
-      color: rgb(var(--c-accent));
-    }
-  }
-
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .spotlight::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.4s var(--spring-gentle);
-      background: radial-gradient(
-        220px circle at var(--sx, 50%) var(--sy, 50%),
-        rgb(var(--c-spot) / var(--spot-core)),
-        rgb(var(--c-spot) / var(--spot-edge)) 40%,
-        transparent 72%
-      );
-    }
-
-    .spotlight.is-hot::before {
-      opacity: 1;
     }
   }
 

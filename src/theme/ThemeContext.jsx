@@ -19,9 +19,6 @@ const resolveDark = (next) => (next === "system" ? prefersDark() : next === "dar
 
 const paintTheme = (dark) => {
   document.documentElement.classList.toggle("dark", dark);
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", dark ? "#0D0D0F" : "#F7F7F5");
 };
 
 const readStored = () => {
