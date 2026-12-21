@@ -145,7 +145,7 @@ const ContactForm = () => {
 };
 
 const Contact = () => (
-  <Section name="Contact">
+  <Section name="Contact" tone="alt">
     <SectionHead
       eyebrow="Contact"
       title="Let's talk."

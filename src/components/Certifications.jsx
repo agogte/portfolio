@@ -39,7 +39,7 @@ const certifications = [
 ];
 
 const Certifications = () => (
-  <Section name="Certifications" tone="dark">
+  <Section name="Certifications">
     <SectionHead
       eyebrow="Certifications"
       title="Verified, and still relevant."

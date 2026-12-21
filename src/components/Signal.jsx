@@ -130,7 +130,6 @@ export const Reveal = ({ as: Tag = "div", delay = 0, className = "", children })
 const TONES = {
   base: "bg-canvas",
   alt: "bg-alt",
-  dark: "on-dark bg-tile",
 };
 
 // Full-bleed tile. The change of tone between neighbours is the divider, and

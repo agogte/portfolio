@@ -27,7 +27,7 @@ const showcase = {
 };
 
 const Showcase = () => (
-  <Section name="showcase" tone="dark">
+  <Section name="showcase" tone="alt">
     <Reveal className="text-center">
       <p className="tagline">The one to read first.</p>
       <h2 className="display mt-1.5">{showcase.title}</h2>

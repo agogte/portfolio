@@ -3,7 +3,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const Footer = () => {
   return (
-    <footer name="Footer" className="bg-alt">
+    <footer name="Footer" className="bg-canvas">
       <div className="mx-auto flex max-w-shell flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center">
         <div>
           <p className="headline">Advait Gogte</p>
