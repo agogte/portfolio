@@ -63,7 +63,7 @@ const more = [
 ];
 
 const Portfolio = () => (
-  <Section name="portfolio" tone="alt">
+  <Section name="portfolio">
     <SectionHead eyebrow="Selected work" title="Also worth a look." />
 
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

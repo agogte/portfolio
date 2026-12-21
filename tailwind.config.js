@@ -4,7 +4,6 @@ module.exports = {
       colors: {
         canvas: "rgb(var(--c-canvas) / <alpha-value>)",
         alt: "rgb(var(--c-alt) / <alpha-value>)",
-        tile: "rgb(var(--c-tile) / <alpha-value>)",
         thumb: "rgb(var(--c-thumb) / <alpha-value>)",
         action: "rgb(var(--c-action) / <alpha-value>)",
         focus: "rgb(var(--c-focus) / <alpha-value>)",

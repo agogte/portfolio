@@ -54,7 +54,7 @@ const categories = [
 ];
 
 const Experience = () => (
-  <Section name="Experience">
+  <Section name="Experience" tone="alt">
     <SectionHead
       eyebrow="Stack"
       title="What it's made of."

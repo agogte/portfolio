@@ -42,8 +42,8 @@ const NavBar = () => {
   }, [open]);
 
   return (
-    <header className="on-dark fixed inset-x-0 top-0 z-50 bg-black">
-      <div className="mx-auto flex h-[var(--nav-h)] max-w-shell items-center gap-5 px-6">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas">
+      <div className="mx-auto flex h-[calc(var(--nav-h)-1px)] max-w-shell items-center gap-5 px-6">
         <Link
           to="Home"
           href="#Home"
